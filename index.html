@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kartik Kittad, Full Stack Developer and Tech Lead.">
+  <title>Kartik Kittad | Full Stack Developer</title>
+  <script>
+    const themePreference = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeKey = 'kartik-profile-theme';
+    let selectedTheme;
+
+    try {
+      selectedTheme = localStorage.getItem(themeKey);
+    } catch {}
+    if (selectedTheme !== 'light' && selectedTheme !== 'dark') selectedTheme = null;
+
+    function applyTheme() {
+      const theme = selectedTheme ?? (themePreference.matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('#theme-toggle')?.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+
+    applyTheme();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101310;
+      --surface: #181d18;
+      --secondary: #151a15;
+      --rule: #333c33;
+      --text: #f2f5ef;
+      --muted: #b6c0b3;
+      --accent: #c2ff86;
+      --accent-surface: #242e21;
+      --grid: #a0c9900d;
+      --shadow: #0005;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --background: #eff2eb;
+      --surface: #fbfcf9;
+      --secondary: #f1f4ed;
+      --rule: #d3dbc9;
+      --text: #1b251a;
+      --muted: #4e5c4b;
+      --accent: #365826;
+      --accent-surface: #edf3e8;
+      --grid: #49613713;
+      --shadow: #374c2418;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      background-color: var(--background);
+      background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+    }
+
+    button { font: inherit; }
+
+    .frame {
+      width: min(1100px, calc(100% - 80px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-block: 32px 26px;
+    }
+
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.875rem;
+      font-weight: 650;
+    }
+
+    .signature-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 10px;
+      background: #c2ff86;
+      color: #1b2b12;
+      font: 800 0.84rem var(--mono);
+      letter-spacing: -0.06em;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 14px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 650;
+    }
+
+    .theme-toggle:hover { background: var(--accent-surface); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .theme-icon {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    [data-theme="dark"] .theme-icon {
+      border: 0;
+      box-shadow: -3.5px 2px 0 0 var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    [data-theme="light"] .theme-icon {
+      outline: 1px dotted var(--accent);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .light-label,
+    [data-theme="light"] .dark-label { display: none; }
+
+    main { padding-bottom: 48px; }
+
+    .profile {
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: 0 26px 65px -36px var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      align-items: stretch;
+      gap: 28px;
+      padding: 24px;
+    }
+
+    .intro { padding: 23px 14px 26px 21px; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      color: var(--accent);
+      font: 600 0.73rem/1.5 var(--mono);
+      letter-spacing: 0.015em;
+    }
+
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 4px var(--accent-surface);
+    }
+
+    h1 {
+      margin: 23px 0 18px;
+      font-size: clamp(4.4rem, 8.05vw, 7.4rem);
+      font-weight: 780;
+      line-height: 0.84;
+      letter-spacing: -0.066em;
+    }
+
+    h1 span { display: block; }
+    h1 span + span { color: var(--accent); }
+
+    .role {
+      margin: 24px 0 11px;
+      font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.032em;
+    }
+
+    .bio {
+      max-width: 48ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.975rem;
+      line-height: 1.65;
+    }
+
+    .art {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 380px;
+      margin: 0;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #385137;
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse at 53% 54%, #38592a 0%, #1f321b 43%, #142014 73%),
+        #142014;
+      color: #c6ff92;
+    }
+
+    .art::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(#a7ec8928 1px, transparent 1px),
+        linear-gradient(90deg, #a7ec8928 1px, transparent 1px);
+      background-position: center;
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at center, black 12%, #000b 68%, transparent 100%);
+      content: "";
+    }
+
+    .art::after {
+      position: absolute;
+      z-index: -1;
+      inset: 16px;
+      border: 1px solid #b9f59a45;
+      border-radius: 7px;
+      background:
+        linear-gradient(90deg, #b9f59a50, #b9f59a50) center / 100% 1px no-repeat,
+        linear-gradient(#b9f59a50, #b9f59a50) center / 1px 100% no-repeat;
+      content: "";
+    }
+
+    .orbit {
+      position: relative;
+      display: grid;
+      width: min(74%, 296px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid #bafa946e;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #223c1df2 0 57%, transparent 58%),
+        repeating-conic-gradient(from 0deg, #bbff9c59 0deg 1deg, transparent 1deg 5deg),
+        radial-gradient(circle, #142414e6, #263b1c);
+      box-shadow: 0 0 0 10px #baff8a12, 0 0 50px #c6ff8d30;
+    }
+
+    .orbit::before {
+      position: absolute;
+      inset: 8%;
+      border: 1px solid #b9f59a8c;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .orbit::after {
+      position: absolute;
+      inset: 18%;
+      border: 1px dashed #b9f59a43;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .orb-light {
+      position: absolute;
+      top: 14.5%;
+      right: 14.5%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d8ffa8;
+      box-shadow: 0 0 0 5px #c4ff8840, 0 0 20px 3px #aef866;
+    }
+
+    .monogram {
+      z-index: 1;
+      padding-right: 0.10em;
+      color: #d1ffab;
+      font: 800 clamp(4.1rem, 9.2vw, 8.25rem)/1 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: -0.165em;
+      text-shadow: 0 3px 0 #60874b, 0 0 28px #aef86661;
+    }
+
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #c6ff929d;
+      border-style: solid;
+    }
+
+    .corner-tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; border-radius: 7px 0 0; }
+    .corner-tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; border-radius: 0 7px 0 0; }
+    .corner-bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; border-radius: 0 0 0 7px; }
+    .corner-br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; border-radius: 0 0 7px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      border-block: 1px solid var(--rule);
+      background: var(--secondary);
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      gap: 5px;
+      padding: 19px clamp(18px, 4.05vw, 45px) 21px;
+    }
+
+    .metric + .metric { border-left: 1px solid var(--rule); }
+
+    .metric dt {
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+
+    .metric dd {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(1.65rem, 4.3vw, 2.5rem);
+      font-weight: 720;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding: 19px clamp(18px, 4.05vw, 45px);
+    }
+
+    .stack h2 {
+      margin: 0;
+      color: var(--muted);
+      font: 600 0.73rem/1.5 var(--mono);
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 6px 11px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--accent-surface);
+      color: var(--accent);
+      font: 600 0.78rem/1.4 var(--mono);
+    }
+
+    @media (max-width: 900px) {
+      .frame { width: calc(100% - 48px); }
+      .hero { gap: 16px; padding: 18px; }
+      .intro { padding-inline: 14px 5px; }
+    }
+
+    @media (max-width: 700px) {
+      .frame { width: min(550px, calc(100% - 32px)); }
+      .site-header { padding-block: 18px; }
+      main { padding-bottom: 24px; }
+      .profile { border-radius: 19px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+      .intro { padding: 15px 9px 4px; }
+      h1 { font-size: clamp(3.5rem, 12vw, 5.75rem); margin-top: 19px; }
+      .role { margin-top: 20px; }
+      .bio { font-size: 0.94rem; }
+      .art { min-height: 0; aspect-ratio: 1.65; border-radius: 12px; }
+      .orbit { width: min(43%, 206px); }
+      .monogram { font-size: clamp(3.1rem, 12vw, 6rem); }
+      .metric { padding: 15px 10px 16px 14px; }
+      .metric dt { font-size: 0.72rem; }
+      .stack { padding: 16px 14px; gap: 9px 14px; }
+    }
+
+    @media (max-width: 360px) {
+      .signature { gap: 8px; }
+      .theme-toggle { padding-inline: 12px; }
+      .art { aspect-ratio: 1.45; }
+      .orbit { width: 48%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header frame">
+    <div class="signature">
+      <span class="signature-mark" aria-hidden="true">KK</span>
+      <span>Kartik Kittad</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true">
+      <span class="theme-icon" aria-hidden="true"></span>
+      <span class="light-label" aria-hidden="true">Light mode</span>
+      <span class="dark-label" aria-hidden="true">Dark mode</span>
+    </button>
+  </header>
+
+  <main class="frame">
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="hero">
+        <div class="intro">
+          <p class="status">Open to Full Stack / Frontend roles</p>
+          <h1 id="profile-name"><span>Kartik</span> <span>Kittad</span></h1>
+          <p class="role">Full Stack Developer &amp; Tech Lead</p>
+          <p class="bio">I build production platforms for UAE-based clients and lead end-to-end product delivery. I’ve led frontend architecture for booking systems, CRMs, and email marketing tools.</p>
+        </div>
+
+        <div class="art" aria-hidden="true">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+          <div class="orbit">
+            <span class="orb-light"></span>
+            <span class="monogram">KK</span>
+          </div>
+        </div>
+      </div>
+
+      <dl class="metrics">
+        <div class="metric"><dt>Years of experience</dt><dd>3</dd></div>
+        <div class="metric"><dt>Team members led</dt><dd>6+</dd></div>
+        <div class="metric"><dt>Code reviews</dt><dd>150+</dd></div>
+      </dl>
+
+      <section class="stack" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical skills</h2>
+        <ul class="skills" role="list">
+          <li>Next.js</li>
+          <li>React</li>
+          <li>Node.js</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    const themeToggle = document.querySelector('#theme-toggle');
+
+    themeToggle.addEventListener('click', () => {
+      selectedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try {
+        localStorage.setItem(themeKey, selectedTheme);
+      } catch {}
+    });
+
+    themePreference.addEventListener('change', applyTheme);
+    applyTheme();
+  </script>
+</body>
+</html>
